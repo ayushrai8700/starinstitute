@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Institute | Empowering Education from Play School to Career</title>
+    <style>
+        /* --- DESIGN SYSTEM & CSS VARIABLES --- */
+        :root {
+            --primary: #0A2540;       /* Deep Trust Navy */
+            --secondary: #639FAB;     /* Muted Professional Blue */
+            --accent: #F2A900;        /* Warning/CTA Gold */
+            --text-dark: #2D3748;     /* Off-Black body text */
+            --text-light: #F7FAFC;    /* Off-White text */
+            --bg-light: #F8FAFC;      /* Soft light section backgrounds */
+            --bg-white: #FFFFFF;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 8px;
+        }
+
+        /* --- GLOBAL RESETS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--bg-white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        .top-bar {
+            background-color: var(--primary);
+            color: var(--text-light);
+            font-size: 0.85rem;
+            padding: 0.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            font-weight: 600;
+            color: var(--primary);
+            transition: var(--transition);
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .cta-btn {
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 0.6rem 1.3rem;
+            border-radius: var(--radius);
+            font-weight: 700;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        .cta-btn:hover {
+            background-color: var(--primary);
+            color: var(--text-light);
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(10, 37, 64, 0.85), rgba(10, 37, 64, 0.85)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: var(--text-light);
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        /* --- TRUST / STATS BANNER --- */
+        .stats-bar {
+            background-color: var(--bg-light);
+            padding: 2.5rem 2rem;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+        .stat-item p {
+            font-weight: 600;
+            color: var(--secondary);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- PROGRAMS SYSTEM SECTION --- */
+        .section-padding {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-header p {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+        .program-card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid #E2E8F0;
+            transition: var(--transition);
+        }
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        .program-img {
+            height: 220px;
+            object-fit: cover;
+            width: 100%;
+        }
+        .program-body {
+            padding: 2rem;
+        }
+        .program-tag {
+            background-color: rgba(99, 159, 171, 0.15);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .program-body h3 {
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+        .program-body p {
+            color: #4A5568;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- BRANCHES CAROUSEL / GRID --- */
+        .branches-section {
+            background-color: var(--bg-light);
+        }
+        .branch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+        .branch-card {
+            background-color: var(--bg-white);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--primary);
+            box-shadow: var(--shadow);
+        }
+        .branch-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.15rem;
+        }
+        .branch-card p {
+            font-size: 0.9rem;
+            color: #4A5568;
+            margin-bottom: 0.25rem;
+        }
+
+        /* --- CONTACT & ADMISSION FORM --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        @media (max-width: 768px) {
+            .contact-container { grid-template-columns: 1fr; gap: 2.5rem; }
+            .nav-links { display: none; } /* Simplified mobile for demo scaling */
+        }
+        .form-box {
+            background: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E2E8F0;
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #CBD5E0;
+            border-radius: var(--radius);
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(10, 37, 64, 0.1);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary);
+            color: var(--text-light);
+            padding: 4rem 2rem 2rem;
+        }
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 3rem;
+        }
+        .footer-col h4 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        .footer-col p {
+            opacity: 0.8;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div>📍 Central Office Contact: info@starinstitute.edu.in</div>
+        <div>📞 Toll-Free Helpline: 1800-XXX-STAR</div>
+    </div>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">STAR<span>INSTITUTE</span></a>
+            <nav class="nav-links">
+                <a href="#about">About</a>
+                <a href="#programs">Programs</a>
+                <a href="#branches">Our Branches</a>
+                <a href="#admissions">Admissions 2026</a>
+            </nav>
+            <button class="cta-btn" onclick="document.getElementById('admissions').scrollIntoView({behavior: 'smooth'});">Apply Now</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Building Bright Futures From Foundations to Careers</h1>
+            <p>Welcome to Star Institute. From foundational early childhood play schools to strategic K-12 academic curriculums and target modules for prestigious Government Jobs.</p>
+            <button class="cta-btn" style="padding: 1rem 2.5rem; font-size: 1.1rem;" onclick="document.getElementById('programs').scrollIntoView({behavior: 'smooth'});">Explore Our Streams</button>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h3>5</h3>
+                <p>State-Of-The-Art Branches</p>
+            </div>
+            <div class="stat-item">
+                <h3>15,000+</h3>
+                <p>Alumni Selected</p>
+            </div>
+            <div class="stat-item">
+                <h3>150+</h3>
+                <p>Expert Faculty Members</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Commitment to Excellence</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="programs" class="section-padding">
+        <div class="section-header">
+            <h2>Our Educational Programs</h2>
+            <p>Tailored curriculum structures built explicitly for progressive scaling age milestones.</p>
+        </div>
+        <div class="program-grid">
+            
+            <div class="program-card">
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80" alt="Play School Environment" class="program-img">
+                <div class="program-body">
+                    <span class="program-tag">Early Years</span>
+                    <h3>Star Play School</h3>
+                    <p>An immersive, activity-based environment focused on early sensory development, basic communication, social skills, and creative physical discovery.</p>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=600&q=80" alt="Classroom learning" class="program-img">
+                <div class="program-body">
+                    <span class="program-tag">Academics</span>
+                    <h3>Classes 1 to 12</h3>
+                    <p>Comprehensive primary, middle, and senior secondary educational structures focusing on strong conceptual science, mathematics, and arts foundations.</p>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <img src="https://images.unsplash.com/photo-1513258496099-48168024addd?auto=format&fit=crop&w=600&q=80" alt="Competitive Exam Preparation" class="program-img">
+                <div class="program-body">
+                    <span class="program-tag">Competitive Coaching</span>
+                    <h3>Government Job Portals</h3>
+                    <p>Highly intensive specialized batches targeting prestigious government vacancies including UP Police, State Exams, and allied public service structures.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="branches" class="section-padding branches-section">
+        <div class="section-header">
+            <h2>Our 5 Strategic Regional Branches</h2>
+            <p>Locate your closest campus hub equipped with uniform structural facilities.</p>
+        </div>
+        <div class="branch-grid" id="branchContainer">
+            </div>
+    </section>
+
+    <section id="admissions" class="section-padding">
+        <div class="contact-container">
+            <div>
+                <div class="section-header" style="text-align: left; margin-bottom: 2rem;">
+                    <h2>Begin the Journey</h2>
+                    <p>Submit your initial inquiry profile parameters. Our central admissions desk will route your information to your requested regional branch office immediately.</p>
+                </div>
+                <p style="margin-bottom: 1.5rem; color:#4A5568;">For cross-checking credentials or verifying past student qualification matrix logs, feel free to visit our central records registry during working hours.</p>
+                <div style="background: var(--bg-light); padding: 1.5rem; border-radius: var(--radius); border-left: 4px solid var(--accent);">
+                    <strong>💡 Institutional Assurance Notice:</strong> Demo application data submitted through this layout is dynamically handled within clean presentation variables.
+                </div>
+            </div>
+            
+            <div class="form-box">
+                <form id="demoInquiryForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="studentName">Full Applicant Name</label>
+                        <input type="text" id="studentName" class="form-control" placeholder="Enter full legal name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="streamSelect">Select Target Program</label>
+                        <select id="streamSelect" class="form-control" required>
+                            <option value="">-- Choose Program --</option>
+                            <option value="playschool">Star Play School Hub</option>
+                            <option value="k12">Primary / Secondary (Class 1-12)</option>
+                            <option value="govt">Government Exam Batches (UP Police etc.)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="branchSelect">Target Branch Location</label>
+                        <select id="branchSelect" class="form-control" required>
+                            </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactPhone">Active Mobile Contact</label>
+                        <input type="tel" id="contactPhone" class="form-control" placeholder="Enter 10-digit mobile number" required>
+                    </div>
+                    <button type="submit" class="cta-btn" style="width: 100%; padding: 1rem;">Submit Inquiry Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Star Institute</h4>
+                <p>Delivering high-quality pedagogical standards across comprehensive age tiers under validated security systems.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Legal & Info</h4>
+                <p>• Registration Board Log</p>
+                <p>• Public Compliance Framework</p>
+                <p>• Academic Calendar 2026</p>
+            </div>
+            <div class="footer-col">
+                <h4>System Properties</h4>
+                <p>Status: Static Presentation Demo</p>
+                <p>Layout Scope: Desktop & Mobile Responsive</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Star Institute Group. Developed using clean-code architectural patterns.
+        </div>
+    </footer>
+
+    <script>
+        // DATA STRUCTURING: Centralized location arrays prevent code hard-coding.
+        // Update these objects to automatically alter data in cards and dropdown selectors instantly!
+        const starBranchesData = [
+            { id: 1, name: "Alpha Central Campus", address: "Sector 6 High-Street Hub", city: "Gurugram", phone: "+91 98765 00001" },
+            { id: 2, name: "City Core Learning Hub", address: "42 Mahatma Gandhi Marg", city: "Noida", phone: "+91 98765 00002" },
+            { id: 3, name: "North Extension Block", address: "Near Regional Secretariat Complex", city: "Lucknow", phone: "+91 98765 00003" },
+            { id: 4, name: "Elite Allied Academy", address: "Civil Lines Metro Plaza, Gate 2", city: "Prayagraj", phone: "+91 98765 00004" },
+            { id: 5, name: "Metro Extension Wing", address: "Star Junction Knowledge Park", city: "Delhi NCR", phone: "+91 98765 00005" }
+        ];
+
+        // RENDER LAYOUT SYSTEM
+        function initializeStarInstituteDemo() {
+            const branchContainer = document.getElementById("branchContainer");
+            const branchDropdown = document.getElementById("branchSelect");
+            
+            // Clear baseline values
+            branchContainer.innerHTML = "";
+            branchDropdown.innerHTML = '<option value="">-- Choose Nearest Branch --</option>';
+
+            // Programmatically construct individual elements to prevent HTML bloat
+            starBranchesData.forEach(branch => {
+                // 1. Build Grid Box Displays
+                const card = document.createElement("div");
+                card.className = "branch-card";
+                card.innerHTML = `
+                    <h3>${branch.name}</h3>
+                    <p><strong>📍 Addr:</strong> ${branch.address}, ${branch.city}</p>
+                    <p><strong>📞 Call:</strong> ${branch.phone}</p>
+                `;
+                branchContainer.appendChild(card);
+
+                // 2. Build Selection Input Form Array Dropdowns
+                const option = document.createElement("option");
+                option.value = branch.id;
+                option.textContent = `${branch.name} (${branch.city})`;
+                branchDropdown.appendChild(option);
+            });
+        }
+
+        // CAPTURE BEHAVIOR CONTROLLER
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById("studentName").value;
+            const chosenProgram = document.getElementById("streamSelect").value;
+            const chosenBranchId = document.getElementById("branchSelect").value;
+            
+            // Find object based on selection configuration
+            const targetBranch = starBranchesData.find(b => b.id == chosenBranchId);
+
+            alert(`Thank you for choosing Star Institute, ${name}!\n\nThis demo form successfully captured your data.\nYour profile will be directed to: ${targetBranch.name} (${targetBranch.city}).\n\nOur counseling desk will connect via text soon.`);
+            
+            document.getElementById("demoInquiryForm").reset();
+        }
+
+        // Initialize script trigger upon document delivery
+        document.addEventListener("DOMContentLoaded", initializeStarInstituteDemo);
+    </script>
+</body>
+</html>
